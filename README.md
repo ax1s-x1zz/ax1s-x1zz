@@ -70,12 +70,12 @@ An experimental general-purpose language built on one thesis: **AI-written, Huma
 
 ## Open Source Contributions
 
-Upstream contributions to **[tracel-ai/burn](https://github.com/tracel-ai/burn)** and **[apache/arrow-rs](https://github.com/apache/arrow-rs)** — 6 merged PRs; one reworked across review cycles into a shared-layer fix.
+Upstream contributions to **[tracel-ai/burn](https://github.com/tracel-ai/burn)** and **[apache/arrow-rs](https://github.com/apache/arrow-rs)** — 7 merged PRs; one reworked across review cycles into a shared-layer fix.
 
 **Implement `Min` / `Max` `scatter` / `select_assign` across every backend** — [merged PR #5582](https://github.com/tracel-ai/burn/pull/5582). Closed the last gap left by [#5522](https://github.com/tracel-ai/burn/issues/5522): `Assign` / `Add` / `Mul` were supported, but `Min` / `Max` hit `unimplemented!` on every backend. Delivered end-to-end across ndarray, flex, cubecl, and tch, including autodiff backward passes.
 
 <details>
-<summary><b>Details on #5582 and the other 5 merged PRs</b></summary>
+<summary><b>Details on #5582 and the other 6 merged PRs</b></summary>
 
 - **All four backends**: ndarray primitives, `flex` helpers sharing the existing update walkers, `cubecl` entries reusing the `BinaryMinOp` / `BinaryMaxOp` kernels, and `tch` via `scatter_reduce` / `index_reduce_` (`"amin"` / `"amax"`).
 - **Autodiff**: backward passes for `Min` / `Max` `scatter` and `select_assign`, mirroring the `scatter_nd` Min/Max gradient — winner masks from comparisons, ties credited to both operands, unique indices required.
@@ -85,6 +85,7 @@ Upstream contributions to **[tracel-ai/burn](https://github.com/tracel-ai/burn)*
 - **[burn #5564](https://github.com/tracel-ai/burn/pull/5564)** — Applied `TensorCheck` (`binary_ops_ew`) to `remainder`, `powi`, `powf`, `hypot`, and `atan2`, with regression tests.
 - **[burn #5580](https://github.com/tracel-ai/burn/pull/5580)** — Rank validation in `TensorCheck::matmul`; ranks < 2 return a clear error instead of backend panics.
 - **[burn #5639](https://github.com/tracel-ai/burn/pull/5639)** — Fixed a no-std build break in `burn-std` (missing `use alloc::vec;`).
+- **[burn #5867](https://github.com/tracel-ai/burn/pull/5867)** — Restored `gpu-allocator`'s transitive `windows` crate to `0.62.2` so it matches `wgpu-hal`'s DX12 backend; a `Cargo.lock`-only fix for a dependency-resolution regression that had broken the Windows MSVC build (10 errors → clean), a recurrence of [#5735](https://github.com/tracel-ai/burn/pull/5735).
 - **[arrow-rs #11005](https://github.com/apache/arrow-rs/pull/11005)** — Replaced `BufferBuilder` with `Vec` when re-encoding IPC run-ends; merged with two maintainer approvals. Follow-up [#11006](https://github.com/apache/arrow-rs/pull/11006) under review.
 
 </details>

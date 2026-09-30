@@ -70,12 +70,12 @@ Polars 전처리, Burn 딥러닝 컴파일, 정적 보안 가드레일을 단일
 
 ## 오픈소스 기여 (Open Source Contributions)
 
-**[tracel-ai/burn](https://github.com/tracel-ai/burn)**과 **[apache/arrow-rs](https://github.com/apache/arrow-rs)**에 업스트림 기여 — 머지된 PR 6개. 그중 하나는 리뷰 과정에서 공통 레이어 수정으로 재작업.
+**[tracel-ai/burn](https://github.com/tracel-ai/burn)**과 **[apache/arrow-rs](https://github.com/apache/arrow-rs)**에 업스트림 기여 — 머지된 PR 7개. 그중 하나는 리뷰 과정에서 공통 레이어 수정으로 재작업.
 
 **모든 백엔드에 `Min` / `Max` `scatter` / `select_assign` 구현** — [머지된 PR #5582](https://github.com/tracel-ai/burn/pull/5582). [#5522](https://github.com/tracel-ai/burn/issues/5522)가 남긴 마지막 공백을 채웠습니다: `Assign` / `Add` / `Mul`은 지원됐지만 `Min` / `Max`는 모든 백엔드에서 `unimplemented!`였습니다. ndarray, flex, cubecl, tch 전반은 물론 autodiff backward까지 end-to-end로 구현했습니다.
 
 <details>
-<summary><b>#5582 상세와 나머지 머지 PR 5개</b></summary>
+<summary><b>#5582 상세와 나머지 머지 PR 6개</b></summary>
 
 - **네 백엔드 전부**: ndarray 프리미티브, 기존 업데이트 워커를 공유하는 `flex` 헬퍼, `BinaryMinOp` / `BinaryMaxOp` 커널을 재사용하는 `cubecl` 항목, `scatter_reduce` / `index_reduce_`(`"amin"` / `"amax"`)를 쓰는 `tch`.
 - **Autodiff**: `Min` / `Max` `scatter`와 `select_assign`의 backward 패스를 `scatter_nd` Min/Max 그래디언트와 동일하게 구현 — 비교 기반 winner 마스크, 동률은 양쪽 입력에 귀속, unique index 요구.
@@ -85,6 +85,7 @@ Polars 전처리, Burn 딥러닝 컴파일, 정적 보안 가드레일을 단일
 - **[burn #5564](https://github.com/tracel-ai/burn/pull/5564)** — `remainder`, `powi`, `powf`, `hypot`, `atan2`에 `TensorCheck`(`binary_ops_ew`) 적용, 각각 회귀 테스트 추가.
 - **[burn #5580](https://github.com/tracel-ai/burn/pull/5580)** — `TensorCheck::matmul`에 rank 검증 추가; rank < 2가 백엔드별 panic 대신 명확한 에러를 반환.
 - **[burn #5639](https://github.com/tracel-ai/burn/pull/5639)** — `burn-std`의 no-std 빌드 실패 수정 (누락된 `use alloc::vec;` 추가).
+- **[burn #5867](https://github.com/tracel-ai/burn/pull/5867)** — `gpu-allocator`의 전이 `windows` 크레이트를 `wgpu-hal`의 DX12 백엔드와 맞는 `0.62.2`로 되돌렸습니다. 의존성 재해석으로 Windows MSVC 빌드가 깨지던 문제(에러 10개 → 클린)를 `Cargo.lock`만 고쳐 해결했고, [#5735](https://github.com/tracel-ai/burn/pull/5735)의 재발이었습니다.
 - **[arrow-rs #11005](https://github.com/apache/arrow-rs/pull/11005)** — IPC run-ends 재인코딩에서 `BufferBuilder`를 `Vec`으로 교체; 메인테이너 2명 승인 후 머지. 후속 [#11006](https://github.com/apache/arrow-rs/pull/11006)은 리뷰 중.
 
 </details>
