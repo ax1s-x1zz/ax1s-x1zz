@@ -8,15 +8,32 @@
 
 ## What I build
 
-I write compilers and the languages they compile. My main line of work is a family of DSLs that turn scripts into optimized Polars execution plans, built from scratch in Rust — lexer to codegen. Around that core sit a visual editor, a Python transpiler, web-framework bridges, and applied research on LLM efficiency.
+I write compilers and the languages they compile, and I build systems that move checking — of types, of cost, of state — to where it belongs: before the program runs.
+
+My main project is **[Xdaptive](https://github.com/x1zzdev/Xdaptive)** — an Adaptive Computing OS that generates, compiles, executes and evolves software around the user's **task** instead of a fixed program. My main line of applied work is the **[Xazz](https://github.com/x1zzdev/Xazz)** toolchain: a family of DSLs that turn scripts into optimized Polars execution plans, built from scratch in Rust — lexer to codegen — with a visual editor, a Python transpiler, and web-framework bridges around it.
 
 The design direction is constant across all of them: **move errors from runtime to compile time**, keep the CLI small by pushing heavy dependencies behind a subprocess boundary, and make the whole path from CSV to trained model expressible in a single script.
 
-**Main line:** the [Xazz](https://github.com/x1zzdev/Xazz) toolchain — a compiler, a Python transpiler, and a visual editor sharing one typed AST. **Also building:** [Xz](https://github.com/x1zzdev/Xz) — a language for AI-written, human-reviewed code — and bridges that bring it to Next.js and Rails.
+**Also building:** [Xz](https://github.com/x1zzdev/Xz) — a language for AI-written, human-reviewed code — and bridges that bring it to Next.js and Rails.
 
 ---
 
 ## Featured Projects
+
+### [Xdaptive](https://github.com/x1zzdev/Xdaptive) — Adaptive Computing OS
+
+An operating system that generates, compiles, executes and evolves software around what the user is trying to do. The **task**, not the program, is the centre.
+
+- **Tech**: Rust (edition 2024), Apache-2.0
+- Reverses the program-centric model: the OS interprets intent, composes the software the task needs as a single integrated **Workspace**, and adapts it in place when the task changes.
+- Four core technologies built from scratch: **Adaptive IR (AIR)** — a structured representation of composition and change — the **Adaptive Compiler**, the **Adaptive Execution Architecture**, and the **Persistent Workspace Engine**.
+- Change is transactional — `Snapshot → Plan → Validate → Stage → Test → Commit` (or rollback) — so a failed change never leaves a Workspace broken.
+- The Stage 0 proof of concept is implemented and covered by the workspace test suite: a Capability is swapped at runtime, its state migrated or re-derived, and the change commits only if **both** verification layers pass — numerical equivalence within tolerance *and* state integrity.
+- **AI never holds OS authority.** A model proposes a plan; the OS validates it, runs it in-process only when trusted, and rolls back on failure.
+
+<p align="center">
+  <img src="assets/xdaptive.png" alt="Xdaptive — Beyond Applications. Software that adapts to your intent." width="600"/>
+</p>
 
 ### [Xazz](https://github.com/x1zzdev/Xazz) — AI Pipeline DSL
 
@@ -65,6 +82,25 @@ An experimental general-purpose language built on one thesis: **AI-written, Huma
 <p align="center">
   <img src="assets/fig15_dashboard.png" alt="LLM PCAG Dashboard" width="600"/>
 </p>
+
+---
+
+## More Projects
+
+Independent work beyond the main line — public repositories:
+
+| Project | What it is | Tech |
+|---|---|---|
+| [mbx](https://github.com/ax1s-x1zz/mbx) | Read-only analysis CLI for the public MathBench dataset — splits outcomes into *capability* vs. *infrastructure*, finds items no arm solved, and reports score per dollar. | Rust · Polars |
+| [lean-audit](https://github.com/ax1s-x1zz/lean-audit) | Read-only auditor that re-computes a Lean 4 repository's published facts — toolchain pins, manifest hashes, axiom dependencies, `sorry` usage — from the outside, across many repositories at once. | Rust |
+| [entropy-forge](https://github.com/ax1s-x1zz/entropy-forge) | The maximum-entropy principle solved with Lagrange multipliers, from the Gaussian to the Boltzmann distribution to the temperature knob of an LLM's softmax. | Rust (no external crates) |
+| [thermobank](https://github.com/ax1s-x1zz/thermobank) | Thermochemical heat-storage screening for low-grade waste heat — which reversible reactions a waste-heat stream can drive, and where the real bottleneck (kinetics) sits. | Python |
+
+In development (private repositories):
+
+- **Xergy** — static carbon and energy bounds for ML pipelines: a compiler that attributes an energy/carbon bound to every operation before it runs, in a typed IR (**CarbonIR**), and refuses a plan that exceeds a declared carbon budget.
+- **둘의 공간 (two-person-service-spec)** — a 2-person real-time interactive web service (Rust + Axum + React) where the server owns round state and neither answer is revealed until both are in.
+- **mafia42 casefile** — an evidence-linked analysis engine that turns a game replay into a normalized event model, player statistics, and a typed interaction graph, with no hidden-role inference.
 
 ---
 
